@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>지역아동센터 프로그램 설문조사</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f4f0; }
+.survey-wrap { max-width: 680px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+.survey-header { text-align: center; padding: 2rem 1rem 1.5rem; border-radius: 12px; background: linear-gradient(135deg, #AFA9EC 0%, #5DCAA5 100%); margin-bottom: 2rem; }
+.survey-header h1 { font-size: 20px; font-weight: 500; color: #fff; margin-bottom: 6px; }
+.survey-header p { font-size: 13px; color: rgba(255,255,255,0.88); }
+.section { background: #fff; border: 0.5px solid #e0ddd5; border-radius: 12px; padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; }
+.section-title { display: flex; align-items: center; gap: 10px; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 0.5px solid #e0ddd5; }
+.section-num { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; flex-shrink: 0; }
+.s1 .section-num { background: #EEEDFE; color: #3C3489; }
+.s2 .section-num { background: #E6F1FB; color: #0C447C; }
+.s3 .section-num { background: #E1F5EE; color: #085041; }
+.s4 .section-num { background: #FAEEDA; color: #633806; }
+.s5 .section-num { background: #FAECE7; color: #712B13; }
+.s6 .section-num { background: #EAF3DE; color: #27500A; }
+.section-title h2 { font-size: 15px; font-weight: 500; color: #1a1a1a; }
+.question { margin-bottom: 1.25rem; }
+.question:last-child { margin-bottom: 0; }
+.q-label { font-size: 13px; font-weight: 500; color: #1a1a1a; margin-bottom: 8px; line-height: 1.5; }
+.q-sub { font-weight: 400; color: #888; font-size: 12px; display: block; margin-top: 2px; }
+.q-num { color: #888; font-weight: 400; margin-right: 4px; }
+.options { display: flex; flex-direction: column; gap: 6px; }
+.option { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.option input[type=radio] { accent-color: #7F77DD; width: 15px; height: 15px; flex-shrink: 0; cursor: pointer; }
+.option span { font-size: 13px; color: #555; line-height: 1.4; }
+.options-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.opt-btn { border: 0.5px solid #ccc; border-radius: 20px; padding: 5px 14px; font-size: 12px; color: #555; cursor: pointer; background: #f5f4f0; transition: all 0.15s; user-select: none; }
+.opt-btn:hover { background: #EEEDFE; color: #3C3489; border-color: #AFA9EC; }
+.opt-btn.active { background: #EEEDFE; color: #3C3489; border-color: #7F77DD; font-weight: 500; }
+.scale-wrap { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+.scale-btn { border: 0.5px solid #ccc; border-radius: 20px; padding: 7px 16px; font-size: 13px; color: #555; cursor: pointer; background: #f5f4f0; transition: all 0.15s; white-space: nowrap; user-select: none; }
+.scale-btn:hover { background: #EEEDFE; color: #3C3489; border-color: #AFA9EC; }
+.scale-btn.active { background: #7F77DD; color: #fff; border-color: #7F77DD; font-weight: 500; }
+textarea.q-input { width: 100%; border: 0.5px solid #ccc; border-radius: 8px; padding: 10px 12px; font-size: 13px; color: #1a1a1a; background: #f9f9f7; resize: vertical; min-height: 70px; font-family: inherit; }
+textarea.q-input:focus { outline: none; border-color: #7F77DD; }
+.submit-wrap { text-align: center; margin-top: 2rem; }
+.submit-btn { background: #7F77DD; color: #fff; border: none; border-radius: 24px; padding: 12px 48px; font-size: 15px; font-weight: 500; cursor: pointer; transition: opacity 0.15s; }
+.submit-btn:hover { opacity: 0.88; }
+.name-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 1rem; align-items: center; }
+.name-field { display: flex; align-items: center; gap: 8px; }
+.name-field label { font-size: 13px; color: #555; white-space: nowrap; }
+.name-field input { border: 0.5px solid #ccc; border-radius: 8px; padding: 6px 10px; font-size: 13px; background: #f9f9f7; color: #1a1a1a; width: 100px; }
+.name-field input:focus { outline: none; border-color: #7F77DD; }
+</style>
+</head>
+<body>
+<div class="survey-wrap">
+
+  <div class="survey-header">
+    <h1>🌟 지역아동센터 프로그램 설문조사</h1>
+    <p>여러분의 소중한 의견을 들려주세요! 솔직하게 답해주면 더 좋은 활동을 만들 수 있어요 😊</p>
+  </div>
+
+  <div class="name-row">
+    <div class="name-field"><label>이름</label><input type="text" placeholder="홍길동"></div>
+    <div class="name-field"><label>나이</label><input type="text" placeholder="만 10세"></div>
+    <div class="name-field"><label>학년</label><input type="text" placeholder="초4"></div>
+  </div>
+
+  <!-- 1 아동보호 -->
+  <div class="section s1">
+    <div class="section-title"><div class="section-num">1</div><h2>아동보호 프로그램</h2></div>
+
+    <div class="question">
+      <div class="q-label"><span class="q-num">Q1.</span> 센터 귀가 서비스(마중가기)를 이용한 적 있나요?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q1" value="yes"><span>네, 이용한 적 있어요</span></label>
+        <label class="option"><input type="radio" name="q1" value="no"><span>아니요, 이용한 적 없어요</span></label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="q-label"><span class="q-num">Q2.</span> 귀가 서비스가 얼마나 도움이 됐나요?</div>
+      <div class="scale-wrap">
+        <div class="scale-btn" onclick="setScale(this,'q2')">매우 좋아요</div>
+        <div class="scale-btn" onclick="setScale(this,'q2')">약간 좋아요</div>
+        <div class="scale-btn" onclick="setScale(this,'q2')">보통이에요</div>
+        <div class="scale-btn" onclick="setScale(this,'q2')">약간 나빠요</div>
+        <div class="scale-btn" onclick="setScale(this,'q2')">많이 나빠요</div>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="q-label"><span class="q-num">Q3.</span> 센터에서 배운 안전 교육이 도움이 됐나요?</div>
+      <div class="scale-wrap">
+        <div class="scale-btn" onclick="setScale(this,'q3')">매우 좋아요</div>
+        <div class="scale-btn" onclick="setScale(this,'q3')">약간 좋아요</div>
+        <div class="scale-btn" onclick="setScale(this,'q3')">보통이에요</div>
+        <div class="scale-btn" onclick="setScale(this,'q3')">약간 나빠요</div>
+        <div class="scale-btn" onclick="setScale(this,'q3')">많이 나빠요</div>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="q-label"><span class="q-num">Q4.</span> 안전 교육에서 기억에 남는 내용이 있으면 적어주세요!</div>
+      <textarea class="q-input" placeholder="예) 불이 났을 때 대피하는 방법, 모르는 사람 따라가지 않기..."></textarea>
+    </div>
+
+    <div class="question">
+      <div class="q-label"><span class="q-num">Q5.</span> 센터 급식이 전체적으로 어떤가요?</div>
+      <div class="scale-wrap">
+        <div class="scale-btn" onclick="setScale(this,'q5')">매우 좋아요</div>
+        <div class="scale-btn" onclick="setScale(this,'q5')">약간 좋아요</div>
+        <div class="scale-btn" onclick="setScale(this,'q5')">보통이에요</div>
+        <div class="scale-btn" onclick="setScale(this,'q5')">약간 나빠요</div>
+        <div class="scale-btn" onclick="setScale(this,'q5')">많이 나빠요</div>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="q-label"><span class="q-num">Q6.</span> 급식에서 좋아하는 음식이나 자주 나왔으면 하는 메뉴가 있으면 적어주세요!</div>
+      <textarea class="q-input" placeholder="예) 치킨, 떡볶이, 짜장면..."></textarea>
+    </div>
+
+    <div class="question">
+      <div class="q-label"><span class="q-num">Q7.</span> 먹기 싫거나 잘 안 먹게 되는 음식이 있으면 적어주세요!</div>
+      <textarea class="q-input" placeholder="예) 당근, 피망, 버섯..."></textarea>
+    </div>
+
+    <div class="question">
+      <div class="q-label"><span class="q-num">Q8.</span> 간식으로 먹고 싶은 것을 골라주세요! (중복 가능)</div>
+      <div class="options-row">
+        <div class="opt-btn" onclick="toggle(this)">🍫 초콜릿/사탕</div>
+        <div class="opt-btn" onclick="toggle(this)">🍿 과자/팝콘</div>
+        <div class="opt-btn" onclick="toggle(this)">🍦 아이스크림</div>
+        <div class="opt-btn" onclick="toggle(this)">🥐 빵/케이크</div>
+        <div class="opt-btn" onclick="toggle(this)">🍎 과일</div>
+        <div class="opt-btn" onclick="toggle(this)">🧃 음료수/주스</div>
+        <div class="opt-btn" onclick="toggle(this)">🍜 라면/분식</div>
+        <div class="opt-btn" onclick="toggle(this)">기타</div>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="q-label"><span class="q-num">Q9.</span> 급식이나 간식에 대해 바라는 점이 있으면 자유롭게 적어주세요!</div>
+      <textarea class="q-input" placeholder="예) 간식을 더 자주 주세요, 음식 양이 더 많았으면 해요..."></textarea>
+    </div>
+  </div>
+
+  <!-- 2 교육 -->
+  <div class="section s2">
+    <div class="section-title"><div class="section-num">2</div><h2>교육 프로그램</h2></div>
+
+    <div class="question">
+      <div class="q-label"><span class="q-num">Q10.</span> 센터에서 공부 도움을 받는 것에 얼마나 만족하나요?</div>
+      <div class="scale-wrap">
+        <div class="scale-btn" onclick="setScale(this,'q10')">매우 좋아요</div>
+        <div class="scale-btn" onclick="setScale(this,'q10')">약간 좋아요</div>
+        <div class="scale-btn" onclick="setScale(this,'q10')">보통이에요</div>
+        <div class="scale-btn" onclick="setScale(this,'q10')">약간 나빠요</div>
+        <div class="scale-btn" onclick="setScale(this,'q10')">많이 나빠요</div>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="q-label"><span class="q-num">Q11.</span> 더 도움받고 싶은 과목을 모두 골라주세요! (중복 가능)</div>
+      <div class="options-row">
+        <div class="opt-btn" onclick="toggle(this)">국어</div>
+        <div class="opt-btn" onclick="toggle(this)">수학</div>
+        <div class="opt-btn" onclick="toggle(this)">영어</div>
+        <div class="opt-btn" onclick="toggle(this)">사회</div>
+        <div class="opt-btn" onclick="toggle(this)">과학</div>
+        <div class="opt-btn" onclick="toggle(this)">한국사</div>
+        <div class="opt-btn" onclick="toggle(this)">음악/미술</div>
+        <div class="opt-btn" onclick="toggle(this)">기타</div>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="q-label"><span class="q-num">Q12.</span> 공부할 때 가장 힘든 점은 무엇인가요?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q12" value="a"><span>혼자 하면 이해가 안 돼요</span></label>
+        <label class="option"><input type="radio" name="q12" value="b"><span>집중이 잘 안 돼요</span></label>
+        <label class="option"><input type="radio" name="q12" value="c"><span>공부 양이 너무 많아요</span></label>
+        <label class="option"><input type="radio" name="q12" value="d"><span>딱히 어렵지 않아요</span></label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="q-label"><span class="q-num">Q13.</span> 센터에서 실내 체험 수업을 받아본 적 있나요?<span class="q-sub">예) 과학 실험, 놀이 수업, 미술 수업 등</span></div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q13" value="yes"><span>네, 해봤어요!</span></label>
+        <label class="option"><input type="radio" name="q13" value="no"><span>아직 없어요</span></label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="q-label"><span class="q-num">Q14.</span> 해보고 싶은 실내 체험 수업을 모두 골라주세요! (중복 가능)</div>
+      <div class="options-row">
+        <div class="opt-btn" onclick="toggle(this)">🔬 창의력 과학 실험</div>
+        <div class="opt-btn" onclick="toggle(this)">🎨 미술/만들기</div>
+        <div class="opt-btn" onclick="toggle(this)">🎮 놀이 수업</div>
+        <div class="opt-btn" onclick="toggle(this)">🍳 요리/베이킹</div>
+        <div class="opt-btn" onclick="toggle(this)">💻 코딩/컴퓨터</div>
+        <div class="opt-btn" onclick="toggle(this)">🎵 음악/악기</div>
+        <div class="opt-btn" onclick="toggle(this)">📖 독서/글쓰기</div>
+        <div class="opt-btn" onclick="toggle(this)">🧩 보드게임</div>
+        <div class="opt-btn" onclick="toggle(this)">기타</div>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="q-label"><span class="q-num">Q15.</span> 앞으로 배우고 싶은 것이 있으면 자유롭게 적어주세요!</div>
+      <textarea class="q-input" placeholder="예) 로봇 만들기, 슬라임 실험, 캘리그라피..."></textarea>
+    </div>
+  </div>
+
+  <!-- 3 문화 -->
+  <div class="section s3">
+    <div class="section-title"><div class="section-num">3</div><h2>문화 프로그램</h2></div>
+
+    <div class="question">
+      <div class="q-label"><span class="q-num">Q16.</span> 센터에서 현장 체험학습에 참여해본 적 있나요?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q16" value="yes"><span>네, 참여해봤어요</span></label>
+        <label class="option"><input type="radio" name="q16" value="no"><span>아직 없어요</span></label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="q-label"><span class="q-num">Q17.</span> 다음에 가보고 싶은 곳을 모두 골라주세요! (중복 가능)</div>
+      <div class="options-row">
+        <div class="opt-btn" onclick="toggle(this)">놀이공원 (에버랜드 등)</div>
+        <div class="opt-btn" onclick="toggle(this)">워터파크</div>
+        <div class="opt-btn" onclick="toggle(this)">잡월드 (직업 체험)</div>
+        <div class="opt-btn" onclick="toggle(this)">과학관</div>
+        <div class="opt-btn" onclick="toggle(this)">박물관/미술관</div>
+        <div class="opt-btn" onclick="toggle(this)">자연/숲 체험</div>
+        <div class="opt-btn" onclick="toggle(this)">스포츠 경기 관람</div>
+        <div class="opt-btn" onclick="toggle(this)">공연/뮤지컬</div>
+        <div class="opt-btn" onclick="toggle(this)">캠프/여행</div>
+        <div class="opt-btn" onclick="toggle(this)">기타</div>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="q-label"><span class="q-num">Q18.</span> 꼭 가보고 싶은 곳이 있으면 적어주세요!</div>
+      <textarea class="q-input" placeholder="예) 롯데월드, 경복궁, 바다..."></textarea>
+    </div>
+
+    <div class="question">
+      <div class="q-label"><span class="q-num">Q19.</span> 체험학습에서 불편했던 점이나 바라는 점을 적어주세요!</div>
+      <textarea class="q-input" placeholder="예) 간식을 더 먹고 싶어요, 더 오래 있고 싶어요..."></textarea>
+    </div>
+  </div>
+
+  <!-- 4 정서 -->
+  <div class="section s4">
+    <div class="section-title"><div class="section-num">4</div><h2>정서 활동</h2></div>
+
+    <div class="question">
+      <div class="q-label"><span class="q-num">Q20.</span> 요즘 기분이 어떤가요?</div>
+      <div class="options-row">
+        <div class="opt-btn" onclick="toggle(this)">😄 행복해요</div>
+        <div class="opt-btn" onclick="toggle(this)">😐 그냥 그래요</div>
+        <div class="opt-btn" onclick="toggle(this)">😟 조금 힘들어요</div>
+        <div class="opt-btn" onclick="toggle(this)">😢 많이 힘들어요</div>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="q-label"><span class="q-num">Q21.</span> 선생님과 개인 상담을 해본 적 있나요?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q21" value="yes"><span>네, 해봤어요</span></label>
+        <label class="option"><input type="radio" name="q21" value="no"><span>아니요</span></label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="q-label"><span class="q-num">Q22.</span> 상담이 도움이 됐나요?</div>
+      <div class="scale-wrap">
+        <div class="scale-btn" onclick="setScale(this,'q22')">매우 좋아요</div>
+        <div class="scale-btn" onclick="setScale(this,'q22')">약간 좋아요</div>
+        <div class="scale-btn" onclick="setScale(this,'q22')">보통이에요</div>
+        <div class="scale-btn" onclick="setScale(this,'q22')">약간 나빠요</div>
+        <div class="scale-btn" onclick="setScale(this,'q22')">많이 나빠요</div>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="q-label"><span class="q-num">Q23.</span> 친구들이랑 지내는 게 어떤가요?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q23" value="a"><span>친구들이랑 잘 지내요</span></label>
+        <label class="option"><input type="radio" name="q23" value="b"><span>가끔 힘들지만 괜찮아요</span></label>
+        <label class="option"><input type="radio" name="q23" value="c"><span>친구 관계가 힘들어요</span></label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="q-label"><span class="q-num">Q24.</span> 센터에서 해보고 싶은 활동이 있으면 알려주세요!</div>
+      <textarea class="q-input" placeholder="예) 같이 그림 그리기, 보드게임, 운동..."></textarea>
+    </div>
+  </div>
+
+  <!-- 5 지역사회연계 -->
+  <div class="section s5">
+    <div class="section-title"><div class="section-num">5</div><h2>지역사회 연계 활동</h2></div>
+
+    <div class="question">
+      <div class="q-label"><span class="q-num">Q25.</span> 지역에서 하는 행사(도서관, 복지관, 축제 등)에 참여한 적 있나요?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q25" value="yes"><span>네, 참여해봤어요</span></label>
+        <label class="option"><input type="radio" name="q25" value="no"><span>아니요, 몰랐어요</span></label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="q-label"><span class="q-num">Q26.</span> 함께 해보고 싶은 활동을 골라주세요! (중복 가능)</div>
+      <div class="options-row">
+        <div class="opt-btn" onclick="toggle(this)">도서관 독서 활동</div>
+        <div class="opt-btn" onclick="toggle(this)">지역 봉사활동</div>
+        <div class="opt-btn" onclick="toggle(this)">지역 축제 참여</div>
+        <div class="opt-btn" onclick="toggle(this)">직업 체험</div>
+        <div class="opt-btn" onclick="toggle(this)">스포츠 활동</div>
+        <div class="opt-btn" onclick="toggle(this)">환경 활동</div>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="q-label"><span class="q-num">Q27.</span> 지역에서 함께한 활동이 얼마나 즐거웠나요?</div>
+      <div class="scale-wrap">
+        <div class="scale-btn" onclick="setScale(this,'q27')">매우 좋아요</div>
+        <div class="scale-btn" onclick="setScale(this,'q27')">약간 좋아요</div>
+        <div class="scale-btn" onclick="setScale(this,'q27')">보통이에요</div>
+        <div class="scale-btn" onclick="setScale(this,'q27')">약간 나빠요</div>
+        <div class="scale-btn" onclick="setScale(this,'q27')">많이 나빠요</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6 마무리 -->
+  <div class="section s6">
+    <div class="section-title"><div class="section-num">6</div><h2>꿈과 마무리 인사</h2></div>
+
+    <div class="question">
+      <div class="q-label"><span class="q-num">Q28.</span> 나중에 커서 어떤 일을 하고 싶나요? 꿈이 있으면 적어주세요!</div>
+      <textarea class="q-input" placeholder="예) 선생님, 운동선수, 요리사, 아직 모르겠어요..."></textarea>
+    </div>
+
+    <div class="question">
+      <div class="q-label"><span class="q-num">Q29.</span> 센터에 바라는 점이 있으면 적어주세요!</div>
+      <textarea class="q-input" placeholder="예) 더 하고 싶은 활동, 바꿨으면 하는 것..."></textarea>
+    </div>
+
+    <div class="question">
+      <div class="q-label"><span class="q-num">Q30.</span> 선생님들께 하고 싶은 말이 있으면 자유롭게 적어주세요 💬</div>
+      <textarea class="q-input" placeholder="칭찬, 부탁, 고마운 말... 무엇이든 좋아요 😊"></textarea>
+    </div>
+  </div>
+
+  <div class="submit-wrap">
+    <button class="submit-btn" onclick="alert('설문이 제출됐어요! 소중한 의견 고마워요 🌟')">제출하기</button>
+  </div>
+
+</div>
+
+<script>
+function toggle(el) { el.classList.toggle('active'); }
+function setScale(el, name) {
+  el.closest('.scale-wrap').querySelectorAll('.scale-btn').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+}
+</script>
+</body>
+</html>
